@@ -1,0 +1,1218 @@
+{
+  "organization": "Bolsa de Energia (modelo N5X)",
+  "version": "2.1",
+  "reference_date": "2026-04",
+  "positioning_note": "Hipótese estruturada de trabalho v2.1 para validação com times internos de negócio, risco, operações, jurídico-regulatório e tecnologia.",
+  "capability_model": {
+    "L0": "Bolsa de Energia",
+    "domains": [
+      {
+        "id": "BC-01",
+        "name": "Gestão de Participantes",
+        "description": "Capabilities relacionadas ao ciclo de vida de participantes, elegibilidade, representação e prontidão operacional para acesso ao mercado.",
+        "capabilities": [
+          {
+            "id": "BC-01.1",
+            "name": "Admissão e Onboarding de Agentes",
+            "description": "Habilitar a entrada segura e tempestiva de participantes elegíveis, assegurando documentação, qualificação e prontidão operacional para negociação.",
+            "value_driver": "Conformidade e aceleração de entrada de receita",
+            "maturity_target": "Gerenciado",
+            "dependencies": [
+              "BC-06.1",
+              "BC-06.3",
+              "BC-07.3"
+            ],
+            "regulatory_anchor": "Regras de adesão, cadastro e habilitação de agentes no âmbito da CCEE e normativos setoriais aplicáveis",
+            "tech_enablers": [
+              "BPM",
+              "workflow documental",
+              "assinatura eletrônica",
+              "IAM"
+            ],
+            "genai_opportunity": "Copiloto para triagem documental, explicação de pendências e resposta assistida a dúvidas regulatórias do onboarding",
+            "build_vs_buy": "Partner",
+            "status": "Existente"
+          },
+          {
+            "id": "BC-01.2",
+            "name": "Gestão de Perfis, Papéis e Categorias",
+            "description": "Classificar e administrar tipos de participantes, permissões de atuação e modelos de acesso compatíveis com o regime regulatório e o desenho de mercado.",
+            "value_driver": "Conformidade e eficiência operacional",
+            "maturity_target": "Gerenciado",
+            "dependencies": [
+              "BC-07.3"
+            ],
+            "regulatory_anchor": "Convenção de Comercialização e regras de participação do mercado livre",
+            "tech_enablers": [
+              "RBAC/ABAC",
+              "catálogo de participantes",
+              "master data"
+            ],
+            "genai_opportunity": null,
+            "build_vs_buy": "Build",
+            "status": "Existente"
+          },
+          {
+            "id": "BC-01.3",
+            "name": "Gestão de Elegibilidade e Compliance do Participante",
+            "description": "Monitorar continuamente requisitos de habilitação, regularidade, adimplemento setorial e aderência a políticas da plataforma.",
+            "value_driver": "Redução de risco e conformidade",
+            "maturity_target": "Gerenciado",
+            "dependencies": [
+              "BC-06.1",
+              "BC-06.2",
+              "BC-06.6"
+            ],
+            "regulatory_anchor": "Normativos setoriais, regras de participação e políticas internas de elegibilidade",
+            "tech_enablers": [
+              "rules engine",
+              "integrações cadastrais",
+              "case management"
+            ],
+            "genai_opportunity": "Análise assistida de exceções e consolidação de evidências de compliance",
+            "build_vs_buy": "Build",
+            "status": "Existente"
+          },
+          {
+            "id": "BC-01.4",
+            "name": "Gestão de Representação Varejista e Mandatos",
+            "description": "Administrar vínculos de representação, mandato e atuação de comercializadores varejistas sobre consumidores representados.",
+            "value_driver": "Escala comercial e expansão de base",
+            "maturity_target": "Gerenciado",
+            "dependencies": [
+              "BC-01.1",
+              "BC-04.6"
+            ],
+            "regulatory_anchor": "Regras aplicáveis à comercialização varejista no ACL",
+            "tech_enablers": [
+              "workflow contratual",
+              "master data",
+              "audit trail"
+            ],
+            "genai_opportunity": "Validação assistida de instrumentos de mandato e comunicação contextual de pendências aos participantes",
+            "build_vs_buy": "Build",
+            "status": "Planejada"
+          },
+          {
+            "id": "BC-01.5",
+            "name": "Gestão de Serviços ao Participante e Contingência Operacional",
+            "description": "Assegurar suporte operacional, contingência de entrada de ordens e tratamento de incidentes que preservem a continuidade de negociação.",
+            "value_driver": "Experiência, resiliência e retenção",
+            "maturity_target": "Gerenciado",
+            "dependencies": [
+              "BC-07.2",
+              "BC-07.4"
+            ],
+            "regulatory_anchor": "Políticas internas de continuidade operacional e atendimento a participantes",
+            "tech_enablers": [
+              "service desk",
+              "runbooks",
+              "portais de suporte",
+              "mensageria segura"
+            ],
+            "genai_opportunity": "Assistente operacional para troubleshooting, consulta de procedimentos e orientação contextual ao participante",
+            "build_vs_buy": "Partner",
+            "status": "Em desenvolvimento"
+          }
+        ]
+      },
+      {
+        "id": "BC-02",
+        "name": "Negociação e Trading",
+        "description": "Capabilities do front office de negociação, formação de negócios, catálogo de produtos e mecanismos estruturados de mercado.",
+        "capabilities": [
+          {
+            "id": "BC-02.1",
+            "name": "Order Book e Matching Multilateral",
+            "description": "Permitir formação de negócios por inserção, priorização e casamento de ordens de maneira íntegra, auditável e previsível.",
+            "value_driver": "Receita transacional e liquidez",
+            "maturity_target": "Otimizado",
+            "dependencies": [
+              "BC-07.2",
+              "BC-07.3",
+              "BC-07.4"
+            ],
+            "regulatory_anchor": "Regras do mercado organizado aplicáveis à negociação eletrônica",
+            "tech_enablers": [
+              "matching engine",
+              "event streaming",
+              "baixa latência"
+            ],
+            "genai_opportunity": null,
+            "build_vs_buy": "Build",
+            "status": "Existente"
+          },
+          {
+            "id": "BC-02.2",
+            "name": "Negociação Bilateral Assistida",
+            "description": "Padronizar e digitalizar a formalização de contratos bilaterais, reduzindo fricção operacional e risco documental.",
+            "value_driver": "Adoção inicial e captura de mercado hoje informal",
+            "maturity_target": "Otimizado",
+            "dependencies": [
+              "BC-04.1",
+              "BC-06.6",
+              "BC-07.1"
+            ],
+            "regulatory_anchor": "Contratação bilateral no ACL e regras contratuais associadas",
+            "tech_enablers": [
+              "boleta eletrônica",
+              "assinatura eletrônica",
+              "mensageria segura"
+            ],
+            "genai_opportunity": "Copiloto para revisão de cláusulas padrão e inconsistências contratuais",
+            "build_vs_buy": "Build",
+            "status": "Existente"
+          },
+          {
+            "id": "BC-02.3",
+            "name": "Gestão de Produtos e Contratos",
+            "description": "Estruturar o catálogo de produtos negociáveis, seus atributos, calendários, convenções e regras de lifecycle.",
+            "value_driver": "Escalabilidade comercial e lançamento de novos produtos",
+            "maturity_target": "Gerenciado",
+            "dependencies": [
+              "BC-04.5",
+              "BC-04.7",
+              "BC-05.1"
+            ],
+            "regulatory_anchor": "Mercado físico ACL; mercado financeiro sujeito a autorização e supervisão específicas",
+            "tech_enablers": [
+              "product master",
+              "rules engine",
+              "catálogo parametrizável"
+            ],
+            "genai_opportunity": "Assistente para desenho de novos produtos e análise preliminar de aderência regulatória",
+            "build_vs_buy": "Build",
+            "status": "Existente"
+          },
+          {
+            "id": "BC-02.4",
+            "name": "Formação e Publicação de Preços",
+            "description": "Produzir sinais de preço confiáveis, tempestivos e reproduzíveis para suportar negociação, hedge e transparência de mercado.",
+            "value_driver": "Monetização de dados, confiança e liquidez",
+            "maturity_target": "Gerenciado",
+            "dependencies": [
+              "BC-05.3",
+              "BC-06.4"
+            ],
+            "regulatory_anchor": "Políticas de divulgação, integridade e transparência de mercado",
+            "tech_enablers": [
+              "market data services",
+              "cálculo de curvas",
+              "timers de publicação"
+            ],
+            "genai_opportunity": null,
+            "build_vs_buy": "Build",
+            "status": "Existente"
+          },
+          {
+            "id": "BC-02.5",
+            "name": "Negociação de Atributos Ambientais e Certificados",
+            "description": "Viabilizar negociação de atributos ambientais e energéticos adjacentes ao core de energia, ampliando o portfólio de valor.",
+            "value_driver": "Receita incremental e diversificação",
+            "maturity_target": "Definido",
+            "dependencies": [
+              "BC-02.3",
+              "BC-05.3"
+            ],
+            "regulatory_anchor": "Normativos específicos aplicáveis ao atributo negociado",
+            "tech_enablers": [
+              "catálogo de ativos",
+              "integrações com registries",
+              "auditoria"
+            ],
+            "genai_opportunity": "Assistente para due diligence documental do lastro do certificado",
+            "build_vs_buy": "Partner",
+            "status": "Planejada"
+          },
+          {
+            "id": "BC-02.6",
+            "name": "Leilões e Mecanismos Estruturados de Negociação",
+            "description": "Executar formatos alternativos de descoberta de preço e alocação, adequados a perfis de oferta, demanda e bootstrap de liquidez.",
+            "value_driver": "Atração de volume e aceleração de liquidez",
+            "maturity_target": "Definido",
+            "dependencies": [
+              "BC-02.1",
+              "BC-05.2"
+            ],
+            "regulatory_anchor": "Regras internas e regulatórias aplicáveis ao mecanismo de negociação",
+            "tech_enablers": [
+              "auction engine",
+              "simulação",
+              "notificações"
+            ],
+            "genai_opportunity": null,
+            "build_vs_buy": "Build",
+            "status": "Planejada"
+          },
+          {
+            "id": "BC-02.7",
+            "name": "Expansão Multiproduto para Gás Natural",
+            "description": "Estender a lógica de negociação para produtos de gás natural sem redesenho estrutural da plataforma e do pós-negócio.",
+            "value_driver": "Expansão de mercado e opcionalidade estratégica",
+            "maturity_target": "Definido",
+            "dependencies": [
+              "BC-02.3",
+              "BC-04.5",
+              "BC-04.7",
+              "BC-05.3"
+            ],
+            "regulatory_anchor": "Lei 15.269/2025 e normativos setoriais correlatos",
+            "tech_enablers": [
+              "catálogo multiproduto",
+              "parâmetros por commodity",
+              "market data flexível"
+            ],
+            "genai_opportunity": "Assistente para harmonização regulatória energia-gás e desenho inicial de contratos",
+            "build_vs_buy": "Build",
+            "status": "Planejada"
+          }
+        ]
+      },
+      {
+        "id": "BC-03",
+        "name": "Gestão de Risco, Clearing e Garantias",
+        "description": "Capabilities de risco de contraparte, exposição, margens, colaterais, tratamento de default e evolução para clearing/CCP.",
+        "capabilities": [
+          {
+            "id": "BC-03.1",
+            "name": "Contraparte Central (CCP)",
+            "description": "Interpor-se nas operações elegíveis para substituir o risco bilateral por gestão centralizada de risco, garantias e liquidação.",
+            "value_driver": "Redução de risco sistêmico e destravamento de liquidez",
+            "maturity_target": "Definido",
+            "dependencies": [
+              "BC-03.2",
+              "BC-03.4",
+              "BC-04.2",
+              "BC-04.3",
+              "BC-06.2"
+            ],
+            "regulatory_anchor": "Autorização regulatória aplicável ao regime de CCP e derivativos",
+            "tech_enablers": [
+              "clearing platform",
+              "risk engine",
+              "margin engine"
+            ],
+            "genai_opportunity": null,
+            "build_vs_buy": "Partner",
+            "status": "Em aprovação regulatória"
+          },
+          {
+            "id": "BC-03.2",
+            "name": "Gestão de Margens, Colaterais e Fundos",
+            "description": "Calcular, chamar, custodiar e consumir garantias de forma compatível com o perfil de risco dos produtos e participantes.",
+            "value_driver": "Redução de perdas e confiança de mercado",
+            "maturity_target": "Definido",
+            "dependencies": [
+              "BC-03.1",
+              "BC-03.3",
+              "BC-04.2"
+            ],
+            "regulatory_anchor": "Regras prudenciais da clearing e políticas de garantias",
+            "tech_enablers": [
+              "margin engine",
+              "collateral management",
+              "custódia",
+              "valuation"
+            ],
+            "genai_opportunity": "Assistente para análise de cenários de colateral e explicação contextual de chamadas de margem",
+            "build_vs_buy": "Partner",
+            "status": "Planejada"
+          },
+          {
+            "id": "BC-03.3",
+            "name": "Monitoramento de Exposição em Tempo Real",
+            "description": "Acompanhar posição, sensibilidade e consumo de limite por participante e por mercado durante todo o ciclo operacional.",
+            "value_driver": "Prevenção de eventos de crédito e disciplina de mercado",
+            "maturity_target": "Gerenciado",
+            "dependencies": [
+              "BC-02.1",
+              "BC-04.1",
+              "BC-04.5",
+              "BC-07.4"
+            ],
+            "regulatory_anchor": "Políticas de risco e regras operacionais da plataforma",
+            "tech_enablers": [
+              "stream processing",
+              "risk dashboards",
+              "alerting"
+            ],
+            "genai_opportunity": "Sumarização explicativa de drivers de exposição, anomalias e consumo de limites",
+            "build_vs_buy": "Build",
+            "status": "Em desenvolvimento"
+          },
+          {
+            "id": "BC-03.4",
+            "name": "Gestão de Default e Default Waterfall",
+            "description": "Executar procedimentos de tratamento de inadimplência, fechamento de posições, consumo ordenado de recursos e contenção de propagação sistêmica.",
+            "value_driver": "Redução de risco sistêmico e proteção da credibilidade da bolsa",
+            "maturity_target": "Definido",
+            "dependencies": [
+              "BC-03.2",
+              "BC-03.3",
+              "BC-04.1",
+              "BC-04.2",
+              "BC-04.5",
+              "BC-04.6"
+            ],
+            "regulatory_anchor": "Regras de clearing, tratamento de inadimplência e procedimentos associados",
+            "tech_enablers": [
+              "playbooks de crise",
+              "risk engine",
+              "audit trail"
+            ],
+            "genai_opportunity": "Assistente para orquestração documental, comunicação de crise e consolidação de evidências do evento",
+            "build_vs_buy": "Build",
+            "status": "Planejada"
+          },
+          {
+            "id": "BC-03.5",
+            "name": "Stress Testing, Backtesting e Validação de Modelos",
+            "description": "Validar robustez de modelos de margem, exposição e cenários extremos antes e durante a operação.",
+            "value_driver": "Conformidade prudencial e robustez operacional",
+            "maturity_target": "Gerenciado",
+            "dependencies": [
+              "BC-03.2",
+              "BC-05.1",
+              "BC-06.7"
+            ],
+            "regulatory_anchor": "Governança de risco, validação de modelos e políticas prudenciais aplicáveis",
+            "tech_enablers": [
+              "simulação",
+              "cenários históricos",
+              "model registry"
+            ],
+            "genai_opportunity": "Geração assistida de cenários plausíveis e análise de sensibilidade",
+            "build_vs_buy": "Build",
+            "status": "Planejada"
+          },
+          {
+            "id": "BC-03.6",
+            "name": "Gestão de Concentração e Limites de Mercado",
+            "description": "Controlar concentração por participante, grupo econômico, submercado, produto ou vencimento, evitando fragilidade estrutural.",
+            "value_driver": "Redução de risco e integridade do mercado",
+            "maturity_target": "Gerenciado",
+            "dependencies": [
+              "BC-03.3",
+              "BC-06.4"
+            ],
+            "regulatory_anchor": "Políticas de risco e integridade de mercado",
+            "tech_enablers": [
+              "analytics",
+              "alertas",
+              "limites parametrizáveis"
+            ],
+            "genai_opportunity": null,
+            "build_vs_buy": "Build",
+            "status": "Planejada"
+          },
+          {
+            "id": "BC-03.7",
+            "name": "Recovery, Resolution e Wind-Down Operacional",
+            "description": "Preparar a organização para recuperação ordenada ou encerramento controlado de funções críticas sem descontinuidade sistêmica abrupta.",
+            "value_driver": "Resiliência institucional e confiança regulatória",
+            "maturity_target": "Definido",
+            "dependencies": [
+              "BC-03.4",
+              "BC-07.2",
+              "BC-06.6"
+            ],
+            "regulatory_anchor": "Planos de contingência, recuperação e continuidade aplicáveis à infraestrutura crítica",
+            "tech_enablers": [
+              "planos de continuidade",
+              "runbooks",
+              "crisis management"
+            ],
+            "genai_opportunity": null,
+            "build_vs_buy": "Build",
+            "status": "Planejada"
+          }
+        ]
+      },
+      {
+        "id": "BC-04",
+        "name": "Pós-Negociação, Liquidação e Integração com o Físico",
+        "description": "Capabilities entre execução e liquidação, incluindo registro, lifecycle, integração com a CCEE, reconciliação e convenções temporais de mercado.",
+        "capabilities": [
+          {
+            "id": "BC-04.1",
+            "name": "Captura, Confirmação e Registro de Negócios",
+            "description": "Consolidar o negócio executado em registro oficial, com confirmação das partes e rastreabilidade integral do lifecycle.",
+            "value_driver": "Segurança operacional e redução de disputas",
+            "maturity_target": "Gerenciado",
+            "dependencies": [
+              "BC-02.1",
+              "BC-02.2",
+              "BC-06.6"
+            ],
+            "regulatory_anchor": "Regras de registro aplicáveis ao produto e ao mercado",
+            "tech_enablers": [
+              "trade capture",
+              "event sourcing",
+              "workflow de confirmação"
+            ],
+            "genai_opportunity": "Assistente para resolução de divergências de confirmação e análise de inconsistências de boleta",
+            "build_vs_buy": "Build",
+            "status": "Em desenvolvimento"
+          },
+          {
+            "id": "BC-04.2",
+            "name": "Compensação, Netting e Novação",
+            "description": "Transformar obrigações brutas em obrigações líquidas e, quando aplicável, novar operações elegíveis para a CCP.",
+            "value_driver": "Eficiência de capital e redução de risco de contraparte",
+            "maturity_target": "Definido",
+            "dependencies": [
+              "BC-03.1",
+              "BC-04.1",
+              "BC-04.7"
+            ],
+            "regulatory_anchor": "Regras do mercado organizado e do regime de clearing aplicável",
+            "tech_enablers": [
+              "clearing workflow",
+              "netting engine"
+            ],
+            "genai_opportunity": null,
+            "build_vs_buy": "Partner",
+            "status": "Planejada"
+          },
+          {
+            "id": "BC-04.3",
+            "name": "Liquidação Financeira",
+            "description": "Apurar e executar obrigações financeiras decorrentes das operações, com previsibilidade, segregação e controle de falhas.",
+            "value_driver": "Confiabilidade operacional e monetização segura",
+            "maturity_target": "Definido",
+            "dependencies": [
+              "BC-04.2",
+              "BC-03.2",
+              "BC-04.7"
+            ],
+            "regulatory_anchor": "Regras de liquidação do mercado organizado, arranjos e processos autorizados",
+            "tech_enablers": [
+              "payment orchestration",
+              "conciliation",
+              "ledger"
+            ],
+            "genai_opportunity": "Detecção de anomalias de liquidação, reconciliação assistida e explicação de divergências",
+            "build_vs_buy": "Partner",
+            "status": "Planejada"
+          },
+          {
+            "id": "BC-04.4",
+            "name": "Integração com CCEE para Lastro e Entrega Simbólica",
+            "description": "Conectar o mercado organizado à infraestrutura obrigatória do físico para preservar coerência entre posição financeira e lastro contratual.",
+            "value_driver": "Conformidade setorial e viabilidade do modelo híbrido físico-financeiro",
+            "maturity_target": "Gerenciado",
+            "dependencies": [
+              "BC-04.1",
+              "BC-05.3",
+              "BC-07.1"
+            ],
+            "regulatory_anchor": "Regras e procedimentos operacionais aplicáveis à interface com a CCEE",
+            "tech_enablers": [
+              "APIs",
+              "integração batch/near-real-time",
+              "reconciliação"
+            ],
+            "genai_opportunity": "Assistente para diagnóstico de divergências entre registro, medição, posição e contabilização",
+            "build_vs_buy": "Build",
+            "status": "Em desenvolvimento"
+          },
+          {
+            "id": "BC-04.5",
+            "name": "Gestão de Eventos Contratuais e Lifecycle",
+            "description": "Administrar vencimentos, rolagens, ajustes, notificações e demais eventos que alteram obrigações ao longo da vida do contrato.",
+            "value_driver": "Escala operacional e redução de erro manual",
+            "maturity_target": "Gerenciado",
+            "dependencies": [
+              "BC-02.3",
+              "BC-04.1",
+              "BC-04.7"
+            ],
+            "regulatory_anchor": "Regras contratuais por produto e convenções operacionais do mercado",
+            "tech_enablers": [
+              "scheduler",
+              "rules engine",
+              "notificações"
+            ],
+            "genai_opportunity": "Geração contextual de comunicados, explicações de eventos e apoio a tratamento de exceções",
+            "build_vs_buy": "Build",
+            "status": "Planejada"
+          },
+          {
+            "id": "BC-04.6",
+            "name": "Reconciliação, Evidência e Auditoria de Liquidação",
+            "description": "Provar a consistência entre negócio, posição, garantias, medições e liquidação, sustentando defesa regulatória e confiança do mercado.",
+            "value_driver": "Conformidade, redução de disputa e governança",
+            "maturity_target": "Gerenciado",
+            "dependencies": [
+              "BC-04.3",
+              "BC-06.6"
+            ],
+            "regulatory_anchor": "Requisitos de auditoria, trilha operacional e defesa supervisória",
+            "tech_enablers": [
+              "data lineage",
+              "ledger imutável",
+              "ferramentas de reconciliação"
+            ],
+            "genai_opportunity": "Assistente para montagem de dossiês de auditoria e explicação de desvios",
+            "build_vs_buy": "Build",
+            "status": "Em desenvolvimento"
+          },
+          {
+            "id": "BC-04.7",
+            "name": "Gestão de Calendário, Datas de Mercado e Convenções Temporais",
+            "description": "Administrar calendários de pregão, vencimento, feriados, cut-offs, datas-base de liquidação, janelas operacionais e convenções temporais distintas entre mercado físico, financeiro e integrações externas.",
+            "value_driver": "Redução de risco operacional, aderência regulatória e consistência de lifecycle",
+            "maturity_target": "Gerenciado",
+            "dependencies": [
+              "BC-02.3",
+              "BC-04.5",
+              "BC-04.6",
+              "BC-07.5"
+            ],
+            "regulatory_anchor": "Calendários operacionais, janelas de processamento e convenções temporais aplicáveis aos mercados físico e financeiro",
+            "tech_enablers": [
+              "calendar service",
+              "rules engine",
+              "time-zone aware scheduling",
+              "holiday master"
+            ],
+            "genai_opportunity": null,
+            "build_vs_buy": "Build",
+            "status": "Planejada"
+          }
+        ]
+      },
+      {
+        "id": "BC-05",
+        "name": "Inteligência de Mercado e Dados",
+        "description": "Capabilities voltadas à produção de informação de valor, market data, analytics, produtos de dados e inteligência regulatória aplicada.",
+        "capabilities": [
+          {
+            "id": "BC-05.1",
+            "name": "Forecasting de PLD e Variáveis de Mercado",
+            "description": "Gerar previsões úteis para suporte à decisão, precificação, risco e desenho de produtos.",
+            "value_driver": "Diferenciação, dados premium e suporte à liquidez",
+            "maturity_target": "Definido",
+            "dependencies": [
+              "BC-05.3",
+              "BC-07.5",
+              "BC-06.7"
+            ],
+            "regulatory_anchor": "Políticas internas de uso e governança de modelos analíticos",
+            "tech_enablers": [
+              "time series",
+              "ML",
+              "feature store"
+            ],
+            "genai_opportunity": "Copiloto analítico para cenários, explicações e hipóteses de preço",
+            "build_vs_buy": "Build",
+            "status": "Planejada"
+          },
+          {
+            "id": "BC-05.2",
+            "name": "Analytics de Liquidez e Estrutura de Mercado",
+            "description": "Medir profundidade, spreads, concentração, open interest e qualidade de formação de mercado para orientar crescimento e desenho comercial.",
+            "value_driver": "Escala e monetização mais eficiente",
+            "maturity_target": "Gerenciado",
+            "dependencies": [
+              "BC-02.1",
+              "BC-03.6"
+            ],
+            "regulatory_anchor": "Políticas internas de transparência e gestão de mercado",
+            "tech_enablers": [
+              "BI",
+              "event analytics",
+              "data mart"
+            ],
+            "genai_opportunity": "Narrativas automáticas para comitês executivos, risco e mercado",
+            "build_vs_buy": "Build",
+            "status": "Em desenvolvimento"
+          },
+          {
+            "id": "BC-05.3",
+            "name": "Administração de Market Data, Índices e Benchmarks",
+            "description": "Produzir, governar e distribuir dados de referência, curvas e índices com metodologia clara, repetível e auditável.",
+            "value_driver": "Receita de dados, reputação de mercado e suporte à formação de preços",
+            "maturity_target": "Gerenciado",
+            "dependencies": [
+              "BC-02.4",
+              "BC-06.6",
+              "BC-09.1",
+              "BC-09.3"
+            ],
+            "regulatory_anchor": "Políticas de market data, transparência e governança metodológica",
+            "tech_enablers": [
+              "market data platform",
+              "metodologia versionada",
+              "catálogo de dados"
+            ],
+            "genai_opportunity": "Assistente para documentação metodológica, investigação de outliers e interpretação de rupturas de série",
+            "build_vs_buy": "Build",
+            "status": "Planejada"
+          },
+          {
+            "id": "BC-05.4",
+            "name": "Integração de Dados Setoriais Externos",
+            "description": "Incorporar dados hidrológicos, operacionais, meteorológicos e regulatórios que impactam preço, risco e decisão de negociação.",
+            "value_driver": "Melhor decisão e produtos analíticos mais ricos",
+            "maturity_target": "Gerenciado",
+            "dependencies": [
+              "BC-07.1",
+              "BC-07.5"
+            ],
+            "regulatory_anchor": "Fontes públicas e integrações autorizadas aplicáveis",
+            "tech_enablers": [
+              "ETL/ELT",
+              "APIs",
+              "stream ingestion"
+            ],
+            "genai_opportunity": "Raciocínio assistido sobre causalidade aparente, eventos extremos e mudanças de contexto",
+            "build_vs_buy": "Build",
+            "status": "Em desenvolvimento"
+          },
+          {
+            "id": "BC-05.5",
+            "name": "Inteligência Regulatória e Conhecimento Assistido",
+            "description": "Reduzir o custo cognitivo de interpretar normas, consultas públicas e impactos operacionais sobre participantes e produtos.",
+            "value_driver": "Conformidade, velocidade e diferenciação",
+            "maturity_target": "Definido",
+            "dependencies": [
+              "BC-06.1",
+              "BC-07.5"
+            ],
+            "regulatory_anchor": "ANEEL, CCEE, CVM, Banco Central, LGPD e normativos correlatos",
+            "tech_enablers": [
+              "RAG",
+              "busca semântica",
+              "knowledge graph"
+            ],
+            "genai_opportunity": "RAG regulatório com trilha de fonte, explicação contextual e suporte a análise de impacto",
+            "build_vs_buy": "Build",
+            "status": "Planejada"
+          },
+          {
+            "id": "BC-05.6",
+            "name": "Produtos de Dados e APIs para Ecossistema",
+            "description": "Transformar dados e eventos da plataforma em produtos consumíveis por ETRMs, backoffices, analytics e parceiros.",
+            "value_driver": "Receita recorrente e lock-in positivo de ecossistema",
+            "maturity_target": "Gerenciado",
+            "dependencies": [
+              "BC-07.1",
+              "BC-05.3",
+              "BC-09.1"
+            ],
+            "regulatory_anchor": "Políticas de acesso a dados, contratos comerciais e LGPD quando aplicável",
+            "tech_enablers": [
+              "API gateway",
+              "WebSocket",
+              "portal developer"
+            ],
+            "genai_opportunity": "Assistente para onboarding técnico, geração de exemplos e suporte contextual ao desenvolvedor",
+            "build_vs_buy": "Build",
+            "status": "Em desenvolvimento"
+          }
+        ]
+      },
+      {
+        "id": "BC-06",
+        "name": "Conformidade Regulatória, Integridade e Governança",
+        "description": "Capabilities de monitoramento regulatório, reporte, integridade de mercado, neutralidade institucional, LGPD e evidência supervisória.",
+        "capabilities": [
+          {
+            "id": "BC-06.1",
+            "name": "Monitoramento Regulatório Contínuo",
+            "description": "Interpretar e transformar mudanças regulatórias em decisões operacionais e arquiteturais de forma tempestiva.",
+            "value_driver": "Conformidade e redução de surpresa regulatória",
+            "maturity_target": "Gerenciado",
+            "dependencies": [
+              "BC-05.5"
+            ],
+            "regulatory_anchor": "Normativos de energia, mercado financeiro, proteção de dados e regras operacionais correlatas",
+            "tech_enablers": [
+              "regulatory watch",
+              "workflow de impacto",
+              "knowledge base"
+            ],
+            "genai_opportunity": "Classificação de impacto regulatório por capability, produto e processo operacional",
+            "build_vs_buy": "Build",
+            "status": "Existente"
+          },
+          {
+            "id": "BC-06.2",
+            "name": "Reporte Regulatório e Supervisório",
+            "description": "Gerar e sustentar entregas obrigatórias e evidências para reguladores setoriais e financeiros.",
+            "value_driver": "Conformidade e legitimidade institucional",
+            "maturity_target": "Gerenciado",
+            "dependencies": [
+              "BC-06.6",
+              "BC-07.5"
+            ],
+            "regulatory_anchor": "Obrigações perante reguladores aplicáveis ao mercado físico, financeiro e proteção de dados",
+            "tech_enablers": [
+              "reg reporting",
+              "data lineage",
+              "workflow de aprovação"
+            ],
+            "genai_opportunity": "Pré-preenchimento, validação de consistência e sumarização executiva de reportes",
+            "build_vs_buy": "Partner",
+            "status": "Em desenvolvimento"
+          },
+          {
+            "id": "BC-06.3",
+            "name": "Privacidade, LGPD e Governança de Dados Pessoais",
+            "description": "Assegurar tratamento lícito, minimização, segurança e atendimento a direitos dos titulares no ciclo completo de dados.",
+            "value_driver": "Conformidade e proteção reputacional",
+            "maturity_target": "Gerenciado",
+            "dependencies": [
+              "BC-07.3",
+              "BC-07.5"
+            ],
+            "regulatory_anchor": "Lei 13.709/2018 e normas correlatas de proteção de dados",
+            "tech_enablers": [
+              "consent management",
+              "data catalog",
+              "DLP",
+              "retention policies"
+            ],
+            "genai_opportunity": "Mapeamento assistido de dados pessoais, revisão de bases legais e apoio a respostas a titulares",
+            "build_vs_buy": "Partner",
+            "status": "Existente"
+          },
+          {
+            "id": "BC-06.4",
+            "name": "Vigilância de Mercado e Prevenção a Abuso",
+            "description": "Detectar, investigar e tratar padrões incompatíveis com a integridade de mercado, preservando neutralidade e confiança.",
+            "value_driver": "Integridade de mercado e proteção regulatória",
+            "maturity_target": "Definido",
+            "dependencies": [
+              "BC-02.1",
+              "BC-05.2",
+              "BC-06.6",
+              "BC-06.7"
+            ],
+            "regulatory_anchor": "Normas aplicáveis de integridade de mercado, supervisão e prevenção a abuso",
+            "tech_enablers": [
+              "surveillance engine",
+              "alerting",
+              "case management"
+            ],
+            "genai_opportunity": "Priorização de alertas, sumarização de casos investigativos e apoio à classificação de padrões anômalos",
+            "build_vs_buy": "Partner",
+            "status": "Planejada"
+          },
+          {
+            "id": "BC-06.5",
+            "name": "Gestão de Conflitos de Interesse e Neutralidade",
+            "description": "Preservar a imparcialidade da infraestrutura frente a participantes concorrentes, acionistas e parceiros.",
+            "value_driver": "Credibilidade e adesão do mercado",
+            "maturity_target": "Gerenciado",
+            "dependencies": [
+              "BC-06.6"
+            ],
+            "regulatory_anchor": "Governança corporativa, segregação funcional e regras internas de neutralidade",
+            "tech_enablers": [
+              "Chinese walls",
+              "segregação funcional",
+              "logs de acesso"
+            ],
+            "genai_opportunity": null,
+            "build_vs_buy": "Build",
+            "status": "Existente"
+          },
+          {
+            "id": "BC-06.6",
+            "name": "Auditoria, Rastreabilidade e Imutabilidade Operacional",
+            "description": "Permitir reconstrução inequívoca de decisões, ordens, acessos e eventos operacionais perante auditoria, reguladores e mercado.",
+            "value_driver": "Conformidade, defesa institucional e confiança",
+            "maturity_target": "Otimizado",
+            "dependencies": [
+              "BC-07.4",
+              "BC-07.5"
+            ],
+            "regulatory_anchor": "Exigências de trilha, evidência operacional e auditoria aplicáveis",
+            "tech_enablers": [
+              "append-only logs",
+              "event sourcing",
+              "time sync",
+              "ledger"
+            ],
+            "genai_opportunity": "Montagem automática de trilhas explicativas por incidente, operação ou caso de investigação",
+            "build_vs_buy": "Build",
+            "status": "Existente"
+          },
+          {
+            "id": "BC-06.7",
+            "name": "Model Risk Management e AI Governance",
+            "description": "Controlar o uso de modelos preditivos e generativos com critérios explícitos de validação, risco, explicabilidade, revisão periódica e accountability.",
+            "value_driver": "Redução de risco de modelo, uso seguro de IA e maior confiança regulatória",
+            "maturity_target": "Definido",
+            "dependencies": [
+              "BC-05.1",
+              "BC-05.5",
+              "BC-07.6"
+            ],
+            "regulatory_anchor": "Políticas internas de governança de modelos, risco de modelo e governança de IA",
+            "tech_enablers": [
+              "model registry",
+              "evaluation pipelines",
+              "guardrails",
+              "model observability"
+            ],
+            "genai_opportunity": "A própria capability estrutura o uso de GenAI com trilha, avaliação e controle",
+            "build_vs_buy": "Build",
+            "status": "Planejada"
+          }
+        ]
+      },
+      {
+        "id": "BC-07",
+        "name": "Plataforma e Infraestrutura Tecnológica",
+        "description": "Capabilities de engenharia, integração, segurança, observabilidade, persistência e entrega controlada que sustentam a operação da bolsa.",
+        "capabilities": [
+          {
+            "id": "BC-07.1",
+            "name": "Gestão de APIs, Protocolos e Integrações",
+            "description": "Permitir conectividade segura e previsível com participantes, parceiros, ETRMs e infraestruturas setoriais.",
+            "value_driver": "Escala, receita indireta e ecossistema",
+            "maturity_target": "Otimizado",
+            "dependencies": [
+              "BC-07.3"
+            ],
+            "regulatory_anchor": "Políticas de acesso e integrações autorizadas",
+            "tech_enablers": [
+              "API management",
+              "REST",
+              "WebSocket",
+              "mensageria"
+            ],
+            "genai_opportunity": "Geração assistida de exemplos, documentação e payloads de integração",
+            "build_vs_buy": "Build",
+            "status": "Existente"
+          },
+          {
+            "id": "BC-07.2",
+            "name": "Resiliência, Continuidade e Alta Disponibilidade",
+            "description": "Sustentar operação contínua, com degradação controlada e recuperação rápida para funções críticas de mercado.",
+            "value_driver": "Redução de risco operacional e confiança",
+            "maturity_target": "Otimizado",
+            "dependencies": [
+              "BC-07.4",
+              "BC-07.5"
+            ],
+            "regulatory_anchor": "Políticas de continuidade, contingência e operação de infraestrutura crítica",
+            "tech_enablers": [
+              "multi-AZ",
+              "DR",
+              "failover",
+              "chaos testing"
+            ],
+            "genai_opportunity": null,
+            "build_vs_buy": "Build",
+            "status": "Existente"
+          },
+          {
+            "id": "BC-07.3",
+            "name": "Segurança, Identidade e Controle de Acesso",
+            "description": "Proteger usuários, dados e funções críticas com autenticação forte, autorização granular e defesa em profundidade.",
+            "value_driver": "Conformidade e redução de risco cibernético",
+            "maturity_target": "Otimizado",
+            "dependencies": [],
+            "regulatory_anchor": "Políticas corporativas de segurança e obrigações aplicáveis de proteção de dados",
+            "tech_enablers": [
+              "IAM",
+              "MFA",
+              "PAM",
+              "KMS",
+              "WAF",
+              "SIEM"
+            ],
+            "genai_opportunity": "Assistente para triagem de eventos de segurança e consulta a runbooks",
+            "build_vs_buy": "Partner",
+            "status": "Existente"
+          },
+          {
+            "id": "BC-07.4",
+            "name": "Observabilidade, Telemetria e SRE",
+            "description": "Dar visibilidade operacional em tempo real sobre disponibilidade, latência, erros, throughput e saúde de serviços críticos.",
+            "value_driver": "Redução de incidentes e MTTR",
+            "maturity_target": "Otimizado",
+            "dependencies": [],
+            "regulatory_anchor": "Boas práticas operacionais e requisitos internos de confiabilidade",
+            "tech_enablers": [
+              "logs",
+              "metrics",
+              "tracing",
+              "APM",
+              "SLOs"
+            ],
+            "genai_opportunity": "Detecção assistida de causa provável, sumarização de incidentes e apoio à priorização operacional",
+            "build_vs_buy": "Partner",
+            "status": "Existente"
+          },
+          {
+            "id": "BC-07.5",
+            "name": "Gestão de Dados, Persistência e Linhagem",
+            "description": "Garantir consistência, retenção, recuperação, qualidade e rastreabilidade de dados operacionais e analíticos.",
+            "value_driver": "Conformidade, escala e qualidade decisória",
+            "maturity_target": "Gerenciado",
+            "dependencies": [],
+            "regulatory_anchor": "Políticas de retenção, auditoria e proteção de dados aplicáveis",
+            "tech_enablers": [
+              "OLTP",
+              "lakehouse",
+              "stream storage",
+              "catalog",
+              "lineage"
+            ],
+            "genai_opportunity": "Classificação assistida de dados, apoio a retenção e identificação de dados sensíveis",
+            "build_vs_buy": "Build",
+            "status": "Existente"
+          },
+          {
+            "id": "BC-07.6",
+            "name": "DevSecOps, Qualidade e Entrega Controlada",
+            "description": "Evoluir a plataforma com velocidade compatível com infraestrutura crítica, sem sacrificar segurança, rastreabilidade e estabilidade.",
+            "value_driver": "Time-to-market com controle de risco",
+            "maturity_target": "Gerenciado",
+            "dependencies": [
+              "BC-07.3",
+              "BC-07.4"
+            ],
+            "regulatory_anchor": "Políticas internas de mudança, segurança e qualidade",
+            "tech_enablers": [
+              "CI/CD",
+              "IaC",
+              "policy as code",
+              "test automation"
+            ],
+            "genai_opportunity": "Assistência à engenharia com gates de qualidade, documentação, revisão e geração controlada de artefatos",
+            "build_vs_buy": "Build",
+            "status": "Existente"
+          }
+        ]
+      },
+      {
+        "id": "BC-08",
+        "name": "Relacionamento, Liquidez e Desenvolvimento de Mercado",
+        "description": "Capabilities para construção de liquidez, ativação de participantes, ecossistema de parceiros e interlocução institucional com o mercado.",
+        "capabilities": [
+          {
+            "id": "BC-08.1",
+            "name": "Desenvolvimento de Liquidez",
+            "description": "Atrair e sustentar fluxo de compra e venda suficiente para transformar a plataforma em referência efetiva de mercado.",
+            "value_driver": "Receita, efeito de rede e sobrevivência competitiva",
+            "maturity_target": "Gerenciado",
+            "dependencies": [
+              "BC-02.1",
+              "BC-05.2",
+              "BC-09.1"
+            ],
+            "regulatory_anchor": "Políticas comerciais e regras de participação",
+            "tech_enablers": [
+              "analytics de liquidez",
+              "programas comerciais",
+              "CRM"
+            ],
+            "genai_opportunity": "Priorização de contas, diagnóstico de vazios de liquidez e apoio à segmentação comercial",
+            "build_vs_buy": "Build",
+            "status": "Existente"
+          },
+          {
+            "id": "BC-08.2",
+            "name": "Ativação, Educação e Sucesso do Participante",
+            "description": "Reduzir barreiras de entrada e aumentar a proficiência operacional de novos agentes e representados.",
+            "value_driver": "Conversão, retenção e redução de custo de suporte",
+            "maturity_target": "Gerenciado",
+            "dependencies": [
+              "BC-01.1",
+              "BC-07.1"
+            ],
+            "regulatory_anchor": "Regras de acesso, transparência e materiais orientativos do mercado",
+            "tech_enablers": [
+              "LMS",
+              "portais",
+              "sandbox",
+              "knowledge base"
+            ],
+            "genai_opportunity": "Tutor regulatório-operacional para onboarding e uso da plataforma",
+            "build_vs_buy": "Partner",
+            "status": "Em desenvolvimento"
+          },
+          {
+            "id": "BC-08.3",
+            "name": "Gestão de Ecossistema, Integradores e Parceiros",
+            "description": "Ampliar o alcance da bolsa por meio de integrações com ETRMs, backoffices, consultorias e parceiros de distribuição de acesso.",
+            "value_driver": "Escala indireta e redução de fricção de adoção",
+            "maturity_target": "Gerenciado",
+            "dependencies": [
+              "BC-07.1",
+              "BC-05.6"
+            ],
+            "regulatory_anchor": "Políticas de parceria, segurança e acesso",
+            "tech_enablers": [
+              "developer portal",
+              "partner management",
+              "APIs"
+            ],
+            "genai_opportunity": "Assistente para onboarding técnico de parceiros e suporte contextual a integrações",
+            "build_vs_buy": "Build",
+            "status": "Existente"
+          },
+          {
+            "id": "BC-08.4",
+            "name": "Engajamento de Comunidade e Cocriação de Mercado",
+            "description": "Criar mecanismos estruturados de escuta e desenho conjunto de produto com participantes relevantes do ecossistema.",
+            "value_driver": "Aderência de produto e confiança",
+            "maturity_target": "Definido",
+            "dependencies": [
+              "BC-08.1"
+            ],
+            "regulatory_anchor": "Governança de relacionamento com mercado",
+            "tech_enablers": [
+              "community platform",
+              "surveys",
+              "eventos"
+            ],
+            "genai_opportunity": "Análise de feedback, clusterização de demandas e síntese de prioridades de mercado",
+            "build_vs_buy": "Build",
+            "status": "Existente"
+          },
+          {
+            "id": "BC-08.5",
+            "name": "Advocacy Regulatório e Construção Institucional",
+            "description": "Atuar de forma estruturada em consultas, fóruns e interlocução institucional para viabilizar o desenho de mercado desejado.",
+            "value_driver": "Redução de barreiras regulatórias e aceleração estratégica",
+            "maturity_target": "Gerenciado",
+            "dependencies": [
+              "BC-06.1",
+              "BC-05.5"
+            ],
+            "regulatory_anchor": "Processos formais de participação regulatória e institucional",
+            "tech_enablers": [
+              "knowledge base",
+              "workflow de posicionamentos"
+            ],
+            "genai_opportunity": "Sumarização de consultas públicas, comparação de impactos e apoio à formulação de contribuições",
+            "build_vs_buy": "Build",
+            "status": "Existente"
+          }
+        ]
+      },
+      {
+        "id": "BC-09",
+        "name": "Gestão Financeira e Modelo de Negócio",
+        "description": "Capabilities de monetização, pricing, faturamento, rentabilidade, disciplina financeira e reporte para governança superior.",
+        "capabilities": [
+          {
+            "id": "BC-09.1",
+            "name": "Gestão de Tarifas, Fee Schedule e Incentivos Comerciais",
+            "description": "Desenhar preços e incentivos capazes de equilibrar monetização, bootstrap de liquidez e competitividade da plataforma.",
+            "value_driver": "Receita e crescimento de volume",
+            "maturity_target": "Gerenciado",
+            "dependencies": [
+              "BC-08.1",
+              "BC-05.2",
+              "BC-05.3"
+            ],
+            "regulatory_anchor": "Política comercial e regras de transparência perante participantes",
+            "tech_enablers": [
+              "pricing engine",
+              "simulação econômica",
+              "billing rules"
+            ],
+            "genai_opportunity": "Simulação assistida de elasticidade, cenários de precificação e impactos sobre liquidez",
+            "build_vs_buy": "Build",
+            "status": "Existente"
+          },
+          {
+            "id": "BC-09.2",
+            "name": "Faturamento, Cobrança e Revenue Assurance",
+            "description": "Converter uso da plataforma e produtos de dados em receita realizada, com baixa fricção e alto controle de perdas.",
+            "value_driver": "Receita recorrente e previsibilidade financeira",
+            "maturity_target": "Gerenciado",
+            "dependencies": [
+              "BC-09.1",
+              "BC-05.6"
+            ],
+            "regulatory_anchor": "Regras fiscais, contratuais e políticas internas de cobrança",
+            "tech_enablers": [
+              "billing",
+              "ERP",
+              "reconciliação",
+              "collections"
+            ],
+            "genai_opportunity": "Detecção de anomalias de faturamento e apoio à priorização de cobrança",
+            "build_vs_buy": "Partner",
+            "status": "Em desenvolvimento"
+          },
+          {
+            "id": "BC-09.3",
+            "name": "Rentabilidade por Produto, Canal e Linha de Receita",
+            "description": "Medir o resultado econômico real de cada linha de negócio, incluindo negociação, dados, APIs e serviços, para orientar alocação de capital e priorização estratégica.",
+            "value_driver": "Melhor decisão de portfólio e maior disciplina econômica",
+            "maturity_target": "Definido",
+            "dependencies": [
+              "BC-05.2",
+              "BC-05.3",
+              "BC-09.2"
+            ],
+            "regulatory_anchor": "Governança corporativa e disciplina de gestão",
+            "tech_enablers": [
+              "FP&A",
+              "activity-based costing",
+              "BI"
+            ],
+            "genai_opportunity": "Narrativas executivas automáticas sobre drivers de rentabilidade e desalinhamentos econômicos",
+            "build_vs_buy": "Build",
+            "status": "Planejada"
+          },
+          {
+            "id": "BC-09.4",
+            "name": "Planejamento Financeiro, FinOps e Runway",
+            "description": "Sustentar crescimento da operação com disciplina de custo, gestão de caixa e investimentos compatíveis com infraestrutura crítica.",
+            "value_driver": "Sustentabilidade financeira e eficiência",
+            "maturity_target": "Gerenciado",
+            "dependencies": [
+              "BC-07.6"
+            ],
+            "regulatory_anchor": "Governança corporativa e políticas financeiras internas",
+            "tech_enablers": [
+              "FP&A",
+              "cloud FinOps",
+              "forecasting"
+            ],
+            "genai_opportunity": "Assistente para análise de desvios orçamentários, explicação de custos e apoio a forecast",
+            "build_vs_buy": "Build",
+            "status": "Existente"
+          },
+          {
+            "id": "BC-09.5",
+            "name": "Gestão de Acionistas, Conselho e Reporte Estratégico",
+            "description": "Dar transparência estruturada a investidores e governança superior sobre desempenho, riscos e evolução regulatória.",
+            "value_driver": "Confiança de capital e alinhamento estratégico",
+            "maturity_target": "Gerenciado",
+            "dependencies": [
+              "BC-05.2",
+              "BC-06.2"
+            ],
+            "regulatory_anchor": "Governança societária e práticas de reporte executivo",
+            "tech_enablers": [
+              "board reporting",
+              "KPIs",
+              "risk reporting"
+            ],
+            "genai_opportunity": "Geração assistida de packs executivos, sínteses de desempenho e minutas baseadas em evidências",
+            "build_vs_buy": "Build",
+            "status": "Existente"
+          }
+        ]
+      }
+    ]
+  },
+  "executive_adjustments_v21": [
+    "Governança de modelos promovida a capability explícita: BC-06.7 Model Risk Management e AI Governance.",
+    "Dependências de BC-03.4 Gestão de Default e Default Waterfall ajustadas para incluir pós-negociação e lifecycle.",
+    "Cadeia market data → benchmark → monetização explicitada por dependências entre BC-05.3, BC-09.1 e BC-09.3.",
+    "Nova capability BC-04.7 Gestão de Calendário, Datas de Mercado e Convenções Temporais."
+  ]
+}
